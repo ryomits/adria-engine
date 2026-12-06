@@ -26,6 +26,13 @@ class LLMConfig:
     # Number of past exchanges kept in memory (never written to disk).
     history_turns: int = 8
     options: dict = field(default_factory=lambda: {"temperature": 0.7, "num_ctx": 4096})
+    # Ollama's "think" for replies: false, true, or an effort level for models
+    # that support one. The reasoning is never spoken (only the content is), but
+    # the first line waits until it is finished.
+    think: bool | str = False
+    # The same for session summaries. They must finish within the exit wait, so
+    # keep this off or low for slow models.
+    summary_think: bool | str = False
 
 
 @dataclass
@@ -112,6 +119,8 @@ class Config:
 
 
 SECTIONS = {"general", "llm", "tts", "stt", "conversation", "memory"}
+# Effort levels Ollama accepts for "think" (besides true / false).
+THINK_LEVELS = ("low", "medium", "high")
 GENERAL_KEYS = {"runtime_dir", "fillers"}
 
 
@@ -162,6 +171,11 @@ def load_config(home: str | os.PathLike | None = None) -> Config:
     )
     if cfg.conversation.idle_timeout_min <= 0:
         raise ConfigError("conversation.idle_timeout_min must be positive")
+    for key in ("think", "summary_think"):
+        value = getattr(cfg.llm, key)
+        if not isinstance(value, bool) and value not in THINK_LEVELS:
+            raise ConfigError(f"llm.{key} must be true, false or one of "
+                              f"{', '.join(THINK_LEVELS)}")
     env_server_dir = os.environ.get("ADRIA_TTS_SERVER_DIR")
     if env_server_dir:
         cfg.tts.server_dir = Path(env_server_dir).expanduser()

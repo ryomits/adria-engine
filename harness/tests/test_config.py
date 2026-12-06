@@ -53,5 +53,23 @@ def test_unknown_general_key_is_rejected(tmp_path):
         home(tmp_path, '[general]\nfiller = ["えっと。"]\n')
 
 
+def test_thinking_is_off_by_default(tmp_path):
+    cfg = home(tmp_path)
+    assert cfg.llm.think is False
+    assert cfg.llm.summary_think is False
+
+
+def test_thinking_is_set_for_replies_and_summaries_separately(tmp_path):
+    cfg = home(tmp_path, '[llm]\nthink = true\nsummary_think = "low"\n')
+    assert cfg.llm.think is True
+    assert cfg.llm.summary_think == "low"
+
+
+@pytest.mark.parametrize("value", ['"yes"', '"true"', "1"])
+def test_an_unknown_thinking_value_is_rejected(tmp_path, value):
+    with pytest.raises(ConfigError, match="llm.think"):
+        home(tmp_path, f"[llm]\nthink = {value}\n")
+
+
 def test_fillers_are_read(tmp_path):
     assert home(tmp_path, '[general]\nfillers = ["えっと。"]\n').fillers == ["えっと。"]
