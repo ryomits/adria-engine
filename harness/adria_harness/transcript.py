@@ -1,4 +1,4 @@
-"""Full conversation log for parents to look back on.
+"""Full conversation log for the owner to look back on.
 
 One JSON line per turn in ``<dir>/YYYY-MM-DD.jsonl`` (owner-only permissions).
 Files older than the retention period are deleted on startup and whenever a

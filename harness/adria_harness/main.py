@@ -48,7 +48,8 @@ from .tts import IrodoriTTS  # noqa: E402
 
 log = logging.getLogger("adria")
 
-MAKE_VOICE_TEXT = "こんにちは。きょうは、なにしてあそぶ？いっしょに、おはなししようね。"
+MAKE_VOICE_TEXT = ("こんにちは。今日はどんな一日でしたか。"
+                   "気になることがあれば、何でも話してください。")
 SUMMARY_TEMPERATURE = 0.2
 EXIT_SUMMARY_TIMEOUT_SEC = 120
 TICK_SEC = 0.1  # how often display commands and timeouts are checked

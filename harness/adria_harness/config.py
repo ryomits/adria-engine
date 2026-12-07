@@ -20,7 +20,7 @@ class ConfigError(RuntimeError):
 @dataclass
 class LLMConfig:
     url: str = "http://127.0.0.1:11434"
-    model: str = "qwen3:30b-a3b-instruct-2507-q4_K_M"
+    model: str = "qwen3.8:latest"
     # Ollama unloads the model after this idle period (frees memory).
     keep_alive: str = "10m"
     # Number of past exchanges kept in memory (never written to disk).
@@ -63,7 +63,8 @@ class STTConfig:
     model: str = "mlx-community/whisper-large-v3-turbo"
     language: str = "ja"
     vad_threshold: float = 0.5
-    # Silence length that ends an utterance. Children pause a lot; keep it generous.
+    # Silence length that ends an utterance. Shorter answers sooner but cuts in on
+    # speakers who pause mid-sentence (700 suited a small child, 500 an adult).
     min_silence_ms: int = 700
     speech_pad_ms: int = 200
     min_utterance_sec: float = 0.35
@@ -162,7 +163,7 @@ def load_config(home: str | os.PathLike | None = None) -> Config:
     cfg = Config(
         home=home_path,
         runtime_dir=resolve(general.get("runtime_dir"), home_path / "runtime"),
-        fillers=list(general.get("fillers", ["うーんとね。", "えっとね。"])),
+        fillers=list(general.get("fillers", ["えっと。", "少々お待ちください。"])),
         llm=_merge(LLMConfig(), data.get("llm", {})),
         tts=_merge(TTSConfig(), data.get("tts", {})),
         stt=_merge(STTConfig(), data.get("stt", {})),

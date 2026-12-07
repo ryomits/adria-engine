@@ -1,6 +1,11 @@
 import logging
 
-from adria_harness.main import log_level
+from adria_harness.main import MAKE_VOICE_TEXT, log_level
+
+
+def test_a_new_voice_is_sampled_with_a_plain_polite_sentence():
+    assert MAKE_VOICE_TEXT == ("こんにちは。今日はどんな一日でしたか。"
+                               "気になることがあれば、何でも話してください。")
 
 
 def test_info_by_default():

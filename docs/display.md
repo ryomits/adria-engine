@@ -140,6 +140,6 @@ States and conversation
 - [ ] Click while listening: the character falls asleep; the microphone indicator disappears
 - [ ] Click while speaking: the reply finishes, then standby
 - [ ] Stay silent for the timeout (set `idle_timeout_min = 1` to check quickly): back to standby by itself, and a summary appears in `memory/summary.md` if something worth remembering was said
-- [ ] The four states are easy to tell apart at a glance from a child's distance, and the motion is calm
+- [ ] The four states are easy to tell apart at a glance from where you sit, and the motion is calm
 - [ ] With the placeholder (`"avatar": "placeholder"`): the same four states are easy to tell apart
 - [ ] The framing and the pose move between states without jumps

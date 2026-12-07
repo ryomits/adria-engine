@@ -1,5 +1,5 @@
 // Appearance of the placeholder character per conversation state. Motion is
-// small and slow on purpose (a calm character for a small child).
+// small and slow on purpose (a calm character that does not pull attention).
 import type { ConversationState } from "../../signals/parseSignals";
 
 export type Look = {

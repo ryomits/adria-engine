@@ -1,6 +1,6 @@
 # adria-engine
 
-The machinery behind ADRIA, a conversation-partner character for young children that runs entirely on a Mac.
+The machinery behind ADRIA, a voice conversation-partner character that runs entirely on a Mac. Who it talks to and how it talks are set by the persona in the private home, not by this repository.
 
 Click on the character → microphone → speech recognition (Whisper / MLX) → persona and memory → local LLM (Ollama) → speech synthesis (Irodori-TTS) → playback, shown by a small character window at the screen edge
 

@@ -77,6 +77,10 @@ def test_system_prompt_includes_the_memory():
     assert "- いちごがすき" in build_system_prompt(CHILD, "- いちごがすき")
 
 
+def test_memory_is_introduced_as_notes_from_earlier_conversations():
+    assert "# これまでの会話のメモ" in build_system_prompt(CHILD, "- いちごがすき")
+
+
 def test_system_prompt_starts_with_the_persona_prompt():
     assert build_system_prompt(CHILD, "- いちごがすき").startswith(CHILD.prompt)
 

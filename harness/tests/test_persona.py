@@ -36,6 +36,11 @@ def test_memory_user_label_is_read():
     assert parse_persona(FULL).memory.user_label == "子ども"
 
 
+def test_default_memory_focus_suits_general_conversation():
+    assert parse_persona("あなたは「テスト」です。").memory.focus == (
+        "仕事や生活の状況", "好きなもの・関心のある話題", "予定や約束したこと")
+
+
 def test_file_without_front_matter_is_all_prompt():
     assert parse_persona("あなたは「テスト」です。").prompt == "あなたは「テスト」です。"
 
