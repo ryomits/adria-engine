@@ -2,19 +2,21 @@
 
 [general]
 # Spoken while the LLM is being reloaded after an idle unload.
-fillers = ["うーんとね。", "えっとね。", "んーとね。"]
+fillers = ["少々お待ちください。", "えっと。"]
 
 [llm]
-model = "qwen3:30b-a3b-instruct-2507-q4_K_M"
+# See docs/measurements.md for how the model and thinking were chosen.
+model = "qwen3.8:latest"
 keep_alive = "10m"
-history_turns = 8
-options = { temperature = 0.7, num_ctx = 4096 }
+history_turns = 12
+options = { temperature = 0.7, num_ctx = 16384 }
 # Reasoning before replying: false, true, or "low" / "medium" / "high" where the
-# model supports it. It is never spoken, but the first line waits for it, and it
-# takes room in num_ctx (raise it to 8192 or more when thinking).
+# model supports it. It is never spoken, but the first line waits for it (with
+# qwen3.8, 5-23 s instead of under 1 s), and it takes room in num_ctx.
 think = false
-# The same for session summaries, which must finish within the 2-minute exit wait.
-summary_think = false
+# The same for session summaries. They run in the background but must finish
+# within the 2-minute exit wait; "low" took about 5 s with qwen3.8.
+summary_think = "low"
 
 [tts]
 # Absolute path, or relative to this home directory.
@@ -24,14 +26,14 @@ device = "mps"
 # "none" = voice design from the caption only. Run `adria make-voice adria`
 # and set voice = "adria" to lock the timbre across lines.
 voice = "none"
-caption = "明るくやさしい声。ゆっくりした話し方。"
+caption = "落ち着いた大人の女性の声。穏やかで丁寧な口調。聞き取りやすく、はっきりと発音する。テンポは標準。"
 num_steps = 16
 idle_stop_sec = 1800
 
 [stt]
 model = "mlx-community/whisper-large-v3-turbo"
 language = "ja"
-min_silence_ms = 700
+min_silence_ms = 500
 
 [conversation]
 # Minutes without speech before the character goes back to standby (the

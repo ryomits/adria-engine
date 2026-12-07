@@ -3,7 +3,7 @@
 The persona file is re-read for every request and passed as the system
 prompt together with the long-term memory. Short-term history lives in the
 session in memory only; the full transcript is written to a write-only log for
-parents and never read back.
+the owner and never read back.
 """
 
 from __future__ import annotations

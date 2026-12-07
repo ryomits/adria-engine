@@ -100,6 +100,6 @@ Keys starting with `x_` in a dialog line (expression and so on) are hints for th
 | Location in `ADRIA_HOME` | Content | Git |
 |---|---|---|
 | `memory/summary.md` | Session summaries (the long-term memory) | tracked in the private repository |
-| `conversation-logs/YYYY-MM-DD.jsonl` | Full transcript for parents; deleted after 7 days; never read by the harness | ignored |
+| `conversation-logs/YYYY-MM-DD.jsonl` | Full transcript for the owner to look back on; deleted after 7 days; never read by the harness | ignored |
 
 No audio from the microphone is ever written to disk.

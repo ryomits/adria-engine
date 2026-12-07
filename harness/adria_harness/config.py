@@ -63,7 +63,8 @@ class STTConfig:
     model: str = "mlx-community/whisper-large-v3-turbo"
     language: str = "ja"
     vad_threshold: float = 0.5
-    # Silence length that ends an utterance. Children pause a lot; keep it generous.
+    # Silence length that ends an utterance. Shorter answers sooner but cuts in on
+    # speakers who pause mid-sentence (700 suited a small child, 500 an adult).
     min_silence_ms: int = 700
     speech_pad_ms: int = 200
     min_utterance_sec: float = 0.35

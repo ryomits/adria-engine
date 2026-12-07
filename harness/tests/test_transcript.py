@@ -54,6 +54,6 @@ def test_appending_purges_old_files(tmp_path):
 
 
 def test_the_log_offers_no_way_to_read_it_back():
-    # Full transcripts are for parents only; nothing in the harness reads them.
+    # Full transcripts are for the owner only; nothing in the harness reads them.
     assert not [n for n in dir(TranscriptLog) if not n.startswith("_")
                 and n not in ("append", "purge")]

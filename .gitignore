@@ -17,7 +17,7 @@ enrollment/
 *.spk
 *.emb.npy
 
-# --- Full conversation logs (for parental review; 7-day retention; local only) ---
+# --- Full conversation logs (for the owner to look back on; 7-day retention; local only) ---
 conversation-logs/
 transcripts/
 logs/
