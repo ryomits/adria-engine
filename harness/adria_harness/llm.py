@@ -9,6 +9,11 @@ from collections.abc import Iterator
 from .config import LLMConfig
 
 
+def _with_tag(name: str) -> str:
+    """The model name as Ollama reports it: "qwen3.8" is listed as "qwen3.8:latest"."""
+    return name if ":" in name.rsplit("/", 1)[-1] else f"{name}:latest"
+
+
 class OllamaClient:
     def __init__(self, cfg: LLMConfig):
         self.cfg = cfg
@@ -28,16 +33,18 @@ class OllamaClient:
                 models = json.load(r).get("models", [])
         except OSError:
             return False
-        return any(m.get("name") == self.cfg.model or m.get("model") == self.cfg.model
-                   for m in models)
+        wanted = _with_tag(self.cfg.model)
+        return any(_with_tag(m.get(key) or "") == wanted
+                   for m in models for key in ("name", "model"))
 
     def chat_stream(self, messages: list[dict]) -> Iterator[str]:
         body = {
             "model": self.cfg.model,
             "messages": messages,
             "stream": True,
-            # Conversation needs low latency; reasoning traces must never be spoken.
-            "think": False,
+            # Reasoning arrives in message.thinking and is dropped below: only the
+            # content is ever spoken.
+            "think": self.cfg.think,
             "keep_alive": self.cfg.keep_alive,
             "options": self.cfg.options,
         }
@@ -64,7 +71,7 @@ class OllamaClient:
             "model": self.cfg.model,
             "messages": messages,
             "stream": False,
-            "think": False,
+            "think": self.cfg.summary_think,
             "keep_alive": self.cfg.keep_alive,
             "options": options,
         }

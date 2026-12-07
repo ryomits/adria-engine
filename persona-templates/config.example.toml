@@ -9,6 +9,12 @@ model = "qwen3:30b-a3b-instruct-2507-q4_K_M"
 keep_alive = "10m"
 history_turns = 8
 options = { temperature = 0.7, num_ctx = 4096 }
+# Reasoning before replying: false, true, or "low" / "medium" / "high" where the
+# model supports it. It is never spoken, but the first line waits for it, and it
+# takes room in num_ctx (raise it to 8192 or more when thinking).
+think = false
+# The same for session summaries, which must finish within the 2-minute exit wait.
+summary_think = false
 
 [tts]
 # Absolute path, or relative to this home directory.
