@@ -5,7 +5,7 @@
     max_sentences = 3        # the harness stops speaking after this many sentences
     max_chars = 120          # ... or once this many characters have been spoken
     [memory]
-    user_label = "子ども"     # how the other speaker is named in summaries
+    user_label = "ユーザー"   # how the other speaker is named in summaries
     focus = ["...", "..."]   # what the session summary should keep
     +++
     (Markdown body: personality, safety rules, example conversations)
@@ -24,10 +24,9 @@ from pathlib import Path
 FENCE = "+++"
 
 DEFAULT_FOCUS = (
-    "すきなもの・きらいなもの",
-    "保育園の友達の名前",
-    "続いている ごっこ遊び の設定",
-    "約束したこと",
+    "仕事や生活の状況",
+    "好きなもの・関心のある話題",
+    "予定や約束したこと",
 )
 
 

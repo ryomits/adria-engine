@@ -53,6 +53,14 @@ def test_unknown_general_key_is_rejected(tmp_path):
         home(tmp_path, '[general]\nfiller = ["えっと。"]\n')
 
 
+def test_default_model_is_qwen3_8(tmp_path):
+    assert home(tmp_path).llm.model == "qwen3.8:latest"
+
+
+def test_default_fillers_are_plain_hesitations(tmp_path):
+    assert home(tmp_path).fillers == ["えっと。", "少々お待ちください。"]
+
+
 def test_thinking_is_off_by_default(tmp_path):
     cfg = home(tmp_path)
     assert cfg.llm.think is False
